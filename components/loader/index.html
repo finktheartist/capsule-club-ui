@@ -15,9 +15,9 @@
   #gl.dragging{cursor:grabbing}
   #gl.hover-toy{cursor:pointer}
 
-  .dock{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;z-index:6}
+  .dock{position:fixed;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none;z-index:6}
   .pill{pointer-events:auto;display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:.03em;
-        color:var(--ink);background:#ffffff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 19px;
+        color:var(--ink);background:#ffffff;border:2.5px solid var(--ink);border-radius:999px;padding:8px 20px;
         box-shadow:0 3.5px 0 var(--ink);transition:transform .26s var(--pop),background .22s;cursor:pointer}
   .pill:hover{transform:translateY(-1px)}
   .pill:active{transform:translateY(2px);box-shadow:0 1.5px 0 var(--ink)}
@@ -28,9 +28,9 @@
   .dot.spin{animation:dotPulse .7s ease-in-out infinite alternate}
   @keyframes dotPulse{from{transform:scale(.85)}to{transform:scale(1.18)}}
 
-  .controls{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:0 12px}
-  .chip{appearance:none;font:inherit;font-weight:600;font-size:12px;letter-spacing:.02em;color:var(--ink);background:var(--cream);
-        border:2px solid var(--ink);border-radius:999px;padding:5px 12px;box-shadow:0 2.5px 0 var(--ink);cursor:pointer;
+  .controls{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:0 16px}
+  .chip{appearance:none;font:inherit;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--ink);background:var(--cream);
+        border:2.2px solid var(--ink);border-radius:999px;padding:7px 15px;box-shadow:0 3px 0 var(--ink);cursor:pointer;
         transition:transform .12s,box-shadow .12s,background .15s,opacity .15s}
   .chip:hover{background:#ffffff;transform:translateY(-1px)}
   .chip:active{transform:translateY(2px);box-shadow:0 .5px 0 var(--ink)}

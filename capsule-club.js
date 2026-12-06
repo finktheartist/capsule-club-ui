@@ -23,12 +23,12 @@ export function setCapsuleBaseUrl(url) {
 }
 
 export const CAPSULE_COMPONENTS = Object.freeze({
-  'capsule-star-pull': { slug: 'star-pull', title: 'Star Pull · Rating Gacha',     defaultHeight: '460px', event: 'pull' },
-  'capsule-toggle':    { slug: 'toggle',    title: 'Capsule Toggle · Switch',      defaultHeight: '420px', event: 'change' },
-  'capsule-dropzone':  { slug: 'dropzone',  title: 'Capsule Dropzone · Uploader',  defaultHeight: '460px', event: 'drop' },
-  'capsule-claw':      { slug: 'claw',      title: 'Claw Select · Picker',         defaultHeight: '460px', event: 'select' },
-  'capsule-loader':    { slug: 'loader',    title: 'Rail Loader · Progress',       defaultHeight: '440px', event: 'complete' },
-  'capsule-plunger':   { slug: 'plunger',   title: 'Spring Plunger · Launcher',    defaultHeight: '460px', event: 'launch' },
+  'capsule-star-pull': { slug: 'star-pull', title: 'Star Pull · Rating Gacha',     defaultHeight: '540px', event: 'pull' },
+  'capsule-toggle':    { slug: 'toggle',    title: 'Capsule Toggle · Switch',      defaultHeight: '500px', event: 'change' },
+  'capsule-dropzone':  { slug: 'dropzone',  title: 'Capsule Dropzone · Uploader',  defaultHeight: '540px', event: 'drop' },
+  'capsule-claw':      { slug: 'claw',      title: 'Claw Select · Picker',         defaultHeight: '540px', event: 'select' },
+  'capsule-loader':    { slug: 'loader',    title: 'Rail Loader · Progress',       defaultHeight: '520px', event: 'complete' },
+  'capsule-plunger':   { slug: 'plunger',   title: 'Spring Plunger · Launcher',    defaultHeight: '540px', event: 'launch' },
 });
 
 function formatCssSize(val) {

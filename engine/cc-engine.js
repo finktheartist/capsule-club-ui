@@ -412,20 +412,30 @@ if (isGridMode && typeof document !== 'undefined'){
   const st = document.createElement('style');
   st.textContent = `
     html.grid-mode .hint{ display:none !important; }
-    html.grid-mode .dock, html.grid-mode .hud{ bottom:10px !important; gap:5px !important; }
-    html.grid-mode .pill{ font-size:11.5px !important; padding:4.5px 11px !important; border-width:2px !important; box-shadow:0 2.5px 0 var(--ink) !important; gap:6px !important; }
-    html.grid-mode .chip, html.grid-mode .btn{ font-size:10.5px !important; padding:3.5px 8px !important; border-width:1.8px !important; box-shadow:0 2px 0 var(--ink) !important; }
-    html.grid-mode .controls{ gap:4px !important; }
-    html.grid-mode body.in-frame .trigger-wrap:not(.closed), html.grid-mode .trigger-wrap:not(.closed){ top:10px !important; }
-    html.grid-mode .trigger-btn{ font-size:13.5px !important; padding:6px 12px !important; border-width:2.4px !important; box-shadow:0 3.5px 0 var(--ink), inset 0 -3px 0 #ede2d0 !important; gap:7px !important; }
-    html.grid-mode .demo-shelf{ left:10px !important; top:43% !important; transform:translateY(-50%) !important; flex-direction:column !important; gap:7px !important; }
-    html.grid-mode .shelf-label{ font-size:9px !important; padding:2px 7px !important; }
-    html.grid-mode .file-slot{ width:78px !important; height:86px !important; }
-    html.grid-mode .drag-file{ width:76px !important; height:84px !important; padding:5px 4px 4px !important; border-radius:14px !important; }
-    html.grid-mode .df-icon{ width:40px !important; height:40px !important; }
-    html.grid-mode .df-icon img{ width:34px !important; height:34px !important; }
-    html.grid-mode .df-name{ font-size:9px !important; }
-    @media (max-width:440px){ html.grid-mode .demo-shelf{ left:8px !important; } html.grid-mode .shelf-label{ display:none !important; } }
+    html.grid-mode .dock, html.grid-mode .hud{ bottom:18px !important; gap:9px !important; }
+    html.grid-mode .pill{ font-size:13px !important; padding:7px 16px !important; border-width:2.3px !important; box-shadow:0 3px 0 var(--ink) !important; gap:8px !important; }
+    html.grid-mode .chip, html.grid-mode .btn{ font-size:12.5px !important; padding:6px 13px !important; border-width:2px !important; box-shadow:0 2.5px 0 var(--ink) !important; gap:6px !important; }
+    html.grid-mode .controls{ gap:8px !important; flex-wrap:wrap !important; padding:0 16px !important; }
+    html.grid-mode .controls .btn[data-slot]{ display:none !important; }
+    html.grid-mode body.in-frame .trigger-wrap:not(.closed), html.grid-mode .trigger-wrap:not(.closed){ top:16px !important; }
+    html.grid-mode .trigger-btn{ font-size:14.5px !important; padding:8px 16px !important; border-width:2.5px !important; box-shadow:0 4px 0 var(--ink), inset 0 -3px 0 #ede2d0 !important; gap:8px !important; }
+    html.grid-mode .demo-shelf{ left:16px !important; top:43% !important; transform:translateY(-50%) !important; flex-direction:column !important; gap:10px !important; }
+    html.grid-mode .shelf-label{ font-size:10px !important; padding:3px 9px !important; }
+    html.grid-mode .file-slot{ width:96px !important; height:102px !important; }
+    html.grid-mode .drag-file{ width:94px !important; height:100px !important; padding:6px 5px 5px !important; border-radius:15px !important; }
+    html.grid-mode .df-icon{ width:46px !important; height:46px !important; }
+    html.grid-mode .df-icon img{ width:40px !important; height:40px !important; }
+    html.grid-mode .df-name{ font-size:9.5px !important; max-width:86px !important; }
+    @media (max-width:460px){
+      html.grid-mode .demo-shelf{ left:8px !important; gap:7px !important; }
+      html.grid-mode .shelf-label{ display:none !important; }
+      html.grid-mode .file-slot{ width:72px !important; height:80px !important; }
+      html.grid-mode .drag-file{ width:70px !important; height:78px !important; }
+      html.grid-mode .df-icon{ width:36px !important; height:36px !important; }
+      html.grid-mode .df-icon img{ width:30px !important; height:30px !important; }
+      html.grid-mode .pill{ font-size:12px !important; padding:6px 13px !important; }
+      html.grid-mode .chip, html.grid-mode .btn{ font-size:11.5px !important; padding:5px 11px !important; }
+    }
   `;
   document.head.appendChild(st);
 }

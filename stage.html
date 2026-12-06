@@ -8,41 +8,85 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{ --ink:#3d2470; --cream:#fff8ee; --butter:#ffe27a; --pink:#ff9bc8; --mint:#a8f0cf; }
+  :root{ --ink:#3d2470; --bg:#faf7ff; --cream:#fff8ee; --butter:#ffe27a; --pink:#ff9bc8; --mint:#a8f0cf; }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;background:#ffffff;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#ffffff}
-  .nav{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;
-       display:inline-flex;align-items:center;gap:6px;padding:5px;background:var(--cream);
-       border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);max-width:calc(100vw - 24px);overflow-x:auto}
-  .tab{appearance:none;font:inherit;font-weight:700;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;
-       color:var(--ink);background:transparent;border:2px solid transparent;border-radius:999px;padding:6px 13px;cursor:pointer;
-       transition:background .15s,border-color .15s,transform .1s}
-  .tab:hover{background:#ffffff}
-  .tab.on{background:var(--butter);border-color:var(--ink)}
-  .tab.grid-link{text-decoration:none;background:var(--mint);border-color:var(--ink);margin-right:2px}
-  .tab.grid-link:hover{background:#82f2b8}
-  @media (max-width:580px){
-    .nav{gap:3px;padding:4px}
-    .tab{font-size:11.5px;padding:5px 9px}
+  html,body{
+    margin:0; height:100%; background:#ffffff;
+    font-family:Fredoka,system-ui,sans-serif; color:var(--ink);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .topbar{
+    flex:0 0 auto; z-index:20;
+    padding:14px 24px;
+    background:rgba(250,247,255,.94);
+    border-bottom:2.5px solid rgba(61,36,112,.14);
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .side-link{
+    text-decoration:none; font:inherit; font-weight:700; font-size:13.5px;
+    color:var(--ink); background:var(--mint);
+    border:2.4px solid var(--ink); border-radius:999px;
+    padding:8px 16px; box-shadow:0 3.5px 0 var(--ink);
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+    transition:transform .12s, box-shadow .12s, background .15s;
+  }
+  .side-link:hover{ transform:translateY(-1px); box-shadow:0 4.5px 0 var(--ink); background:#90f0c2; }
+  .side-link:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
+  .side-link.alt{ background:var(--cream); }
+  .side-link.alt:hover{ background:#ffffff; }
+
+  .nav{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px; background:var(--cream);
+    border:2.5px solid var(--ink); border-radius:999px;
+    box-shadow:0 4px 0 var(--ink);
+    max-width:100%; overflow-x:auto; scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{ display:none; }
+  .tab{
+    appearance:none; font:inherit; font-weight:700; font-size:13.5px; letter-spacing:.015em;
+    white-space:nowrap; color:var(--ink); background:transparent;
+    border:2px solid transparent; border-radius:999px;
+    padding:8px 16px; cursor:pointer;
+    transition:background .15s, border-color .15s, transform .1s;
+  }
+  .tab:hover{ background:#ffffff; }
+  .tab.on{ background:var(--butter); border-color:var(--ink); }
+
+  .stage-wrap{ position:relative; flex:1 1 auto; min-height:0; background:#ffffff; }
+  iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; background:#ffffff; display:block; }
+
+  @media (max-width:1080px){
+    .topbar{ padding:12px 16px; gap:10px; justify-content:center; }
+    .side-link.alt{ display:none; }
+  }
+  @media (max-width:640px){
+    .topbar{ padding:10px 12px; gap:8px; }
+    .side-link{ font-size:12.5px; padding:6px 13px; }
+    .nav{ gap:4px; padding:5px; }
+    .tab{ font-size:12.5px; padding:6px 12px; }
   }
 </style>
 </head>
 <body>
-<nav class="nav" role="tablist" aria-label="Capsule Club UI Components">
-  <a class="tab grid-link" href="./index.html" style="display:inline-flex;align-items:center;gap:5px">
-    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="1.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="1.2" y="8.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="8.2" width="4.6" height="4.6" rx="1.2"/></svg>
+<header class="topbar">
+  <a class="side-link" href="./index.html">
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="1.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="1.2" y="8.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="8.2" width="4.6" height="4.6" rx="1.2"/></svg>
     All 6 Grid
   </a>
-  <button class="tab on" data-slug="star-pull" data-src="./components/star-pull/index.html" role="tab" aria-selected="true">1 · Star Pull</button>
-  <button class="tab" data-slug="toggle" data-src="./components/toggle/index.html" role="tab" aria-selected="false">2 · Capsule Toggle</button>
-  <button class="tab" data-slug="dropzone" data-src="./components/dropzone/index.html" role="tab" aria-selected="false">3 · Capsule Dropzone</button>
-  <button class="tab" data-slug="claw" data-src="./components/claw/index.html" role="tab" aria-selected="false">4 · Claw Select</button>
-  <button class="tab" data-slug="loader" data-src="./components/loader/index.html" role="tab" aria-selected="false">5 · Rail Loader</button>
-  <button class="tab" data-slug="plunger" data-src="./components/plunger/index.html" role="tab" aria-selected="false">6 · Spring Plunger</button>
-  <a class="tab" href="./demo-elements.html" style="text-decoration:none">&lt;/&gt; Elements</a>
-</nav>
-<iframe id="stage" src="./components/star-pull/index.html" title="Capsule Club UI Component" allow="autoplay"></iframe>
+  <nav class="nav" role="tablist" aria-label="Capsule Club UI Components">
+    <button class="tab on" data-slug="star-pull" data-src="./components/star-pull/index.html" role="tab" aria-selected="true">01 · Star Pull</button>
+    <button class="tab" data-slug="toggle" data-src="./components/toggle/index.html" role="tab" aria-selected="false">02 · Toggle</button>
+    <button class="tab" data-slug="dropzone" data-src="./components/dropzone/index.html" role="tab" aria-selected="false">03 · Dropzone</button>
+    <button class="tab" data-slug="claw" data-src="./components/claw/index.html" role="tab" aria-selected="false">04 · Claw Select</button>
+    <button class="tab" data-slug="loader" data-src="./components/loader/index.html" role="tab" aria-selected="false">05 · Rail Loader</button>
+    <button class="tab" data-slug="plunger" data-src="./components/plunger/index.html" role="tab" aria-selected="false">06 · Plunger</button>
+  </nav>
+  <a class="side-link alt" href="./demo-elements.html">&lt;/&gt; Web Components</a>
+</header>
+<div class="stage-wrap">
+  <iframe id="stage" src="./components/star-pull/index.html" title="Capsule Club UI Component" allow="autoplay"></iframe>
+</div>
 <script>
   const tabs = [...document.querySelectorAll('button.tab')];
   const stage = document.getElementById('stage');
