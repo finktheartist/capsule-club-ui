@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capsule Club UI · Web Components Playground</title>
+<meta name="description" content="Zero-build Custom Elements playground for Capsule Club UI — drop-in <capsule-*> HTML tags with native DOM events and programmatic methods.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23ffe27a' stroke='%233d2470' stroke-width='3'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%233d2470'>★</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="module" src="./capsule-club.js"></script>
+<style>
+  :root{
+    --ink:#3d2470; --bg:#faf7ff; --cream:#fff8ee; --butter:#ffe27a;
+    --pink:#ff9bc8; --mint:#a8f0cf; --sky:#99d6ff; --lilac:#d3b8ff; --coral:#ff8fa3;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0; min-height:100%;
+    background:var(--bg);
+    background-image:radial-gradient(rgba(61,36,112,.085) 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+    font-family:Fredoka,system-ui,sans-serif;
+    color:var(--ink);
+  }
+
+  /* Sticky Topbar */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    padding:12px 20px;
+    background:rgba(250,247,255,.90);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:2.5px solid rgba(61,36,112,.12);
+  }
+  .topbar-inner{
+    max-width:1460px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .logo-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 13px; border-radius:999px;
+    background:var(--butter); border:2.5px solid var(--ink);
+    box-shadow:0 3px 0 var(--ink);
+    font-weight:700; font-size:13.5px; letter-spacing:.04em;
+    text-decoration:none; color:var(--ink);
+  }
+  .title-sub{ font-weight:600; font-size:13.5px; color:rgba(61,36,112,.72); }
+  .nav-pills{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:4px; border-radius:999px;
+    background:var(--cream); border:2.5px solid var(--ink);
+    box-shadow:0 3.5px 0 var(--ink);
+    max-width:100%; overflow-x:auto; scrollbar-width:none;
+  }
+  .nav-pills::-webkit-scrollbar{ display:none; }
+  .nav-link{
+    text-decoration:none; font:inherit; font-weight:700; font-size:12.5px;
+    color:var(--ink); padding:5px 13px; border-radius:999px;
+    border:2px solid transparent; transition:background .15s, border-color .15s;
+    display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+  }
+  .nav-link:hover{ background:#ffffff; }
+  .nav-link.on{ background:var(--mint); border-color:var(--ink); }
+
+  .wrap{ max-width:1460px; margin:0 auto; padding:20px 20px 56px; }
+
+  /* Hero Quickstart + Live Event Console Row */
+  .hero-row{
+    display:grid;
+    grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr);
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .panel{
+    background:var(--cream);
+    border:2.8px solid var(--ink);
+    border-radius:22px;
+    box-shadow:0 6px 0 var(--ink);
+    padding:16px 18px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .panel-title{
+    font-weight:700; font-size:15.5px; display:flex; align-items:center; gap:8px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:2px 10px; border-radius:999px;
+    border:2px solid var(--ink);
+    font-weight:700; font-size:11.5px;
+    background:var(--sky);
+  }
+  .pill.mint{ background:var(--mint); }
+  .pill.pink{ background:var(--pink); }
+  .pill.butter{ background:var(--butter); }
+  .pill.lilac{ background:var(--lilac); }
+
+  .code-box{
+    margin:0;
+    padding:12px 14px;
+    background:#26174a;
+    color:#f7f2ff;
+    border:2.4px solid var(--ink);
+    border-radius:14px;
+    font-family:var(--mono);
+    font-size:12px;
+    line-height:1.58;
+    overflow-x:auto;
+    white-space:pre;
+  }
+  .code-box .tok-tag{ color:#ff9bc8; }
+  .code-box .tok-attr{ color:#ffe27a; }
+  .code-box .tok-str{ color:#a8f0cf; }
+  .code-box .tok-cm{ color:#b4a2dc; }
+
+  .btn{
+    appearance:none; font:inherit; font-weight:700; font-size:12px;
+    color:var(--ink); background:#ffffff;
+    border:2.2px solid var(--ink); border-radius:999px;
+    padding:4px 12px; cursor:pointer;
+    box-shadow:0 2.5px 0 var(--ink);
+    display:inline-flex; align-items:center; gap:5px;
+    transition:transform .1s, box-shadow .1s, background .15s;
+  }
+  .btn:hover{ background:var(--butter); transform:translateY(-1px); box-shadow:0 3.5px 0 var(--ink); }
+  .btn:active{ transform:translateY(1px); box-shadow:0 .5px 0 var(--ink); }
+  .btn.accent{ background:var(--mint); }
+
+  /* Live Event Log */
+  .event-log{
+    flex:1 1 auto;
+    min-height:126px;
+    max-height:168px;
+    overflow-y:auto;
+    background:#ffffff;
+    border:2.4px solid var(--ink);
+    border-radius:14px;
+    padding:8px 10px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .ev-empty{
+    color:rgba(61,36,112,.52);
+    font-family:Fredoka,system-ui,sans-serif;
+    font-weight:600; font-size:13px;
+    margin:auto; text-align:center; padding:12px;
+  }
+  .ev-row{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+    padding:5px 8px; border-radius:10px;
+    background:#faf7ff; border:1.5px solid rgba(61,36,112,.16);
+    animation:popIn .18s ease-out;
+  }
+  @keyframes popIn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+  .ev-time{ color:rgba(61,36,112,.48); font-size:10.5px; }
+  .ev-tag{ font-weight:700; color:#7b3fe4; }
+  .ev-name{
+    background:var(--butter); border:1.5px solid var(--ink);
+    border-radius:999px; padding:0 7px; font-weight:700; font-size:10.5px; color:var(--ink);
+  }
+  .ev-json{ color:#2a1954; word-break:break-word; }
+
+  /* 2-Column Custom Element Showcase */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:20px;
+  }
+  .demo-card{
+    display:flex; flex-direction:column; gap:10px;
+    background:var(--cream);
+    border:2.8px solid var(--ink);
+    border-radius:24px;
+    box-shadow:0 6px 0 var(--ink);
+    padding:12px 14px 14px;
+  }
+  .demo-head{
+    display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  }
+  .demo-tag{
+    font-family:var(--mono); font-weight:600; font-size:13px;
+    background:#ffffff; border:2px solid var(--ink); border-radius:999px;
+    padding:3px 11px;
+  }
+  .demo-tools{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .snippet{
+    font-family:var(--mono); font-size:11.5px;
+    color:rgba(61,36,112,.78);
+    background:#ffffff;
+    border:1.8px dashed rgba(61,36,112,.26);
+    border-radius:12px;
+    padding:6px 10px;
+    overflow-x:auto; white-space:nowrap;
+  }
+
+  @media (max-width:980px){
+    .hero-row, .grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:680px){
+    .topbar{ padding:10px 12px; }
+    .title-sub{ display:none; }
+    .nav-link{ font-size:11.5px; padding:4px 10px; }
+    .wrap{ padding:14px 12px 36px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="logo-badge" href="./index.html">★ CAPSULE CLUB</a>
+      <span class="title-sub">Zero-Build Web Components · Drop-in HTML Tags + Native DOM Events</span>
+    </div>
+    <nav class="nav-pills" aria-label="View Mode">
+      <a class="nav-link" href="./index.html">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="1.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="1.2" y="8.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="8.2" width="4.6" height="4.6" rx="1.2"/></svg>
+        All 6 Grid
+      </a>
+      <a class="nav-link" href="./stage.html">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="2.2"/></svg>
+        Single Stage
+      </a>
+      <a class="nav-link on" href="./demo-elements.html" aria-current="page">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 3.5L1.4 7l3.2 3.5M9.4 3.5L12.6 7l-3.2 3.5"/></svg>
+        Web Components
+      </a>
+      <a class="nav-link" href="https://github.com/finktheartist/capsule-club-ui" target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-row">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">2-Line Drop-In Usage <span class="pill mint">Zero Build</span></span>
+        <button class="btn" id="copyQuickstart" type="button">Copy Snippet</button>
+      </div>
+<pre class="code-box" id="quickstartCode"><span class="tok-cm">&lt;!-- Works in plain HTML, React, Vue, Svelte, Astro... --&gt;</span>
+<span class="tok-tag">&lt;script</span> <span class="tok-attr">type</span>=<span class="tok-str">"module"</span>
+  <span class="tok-attr">src</span>=<span class="tok-str">"https://finktheartist.github.io/capsule-club-ui/capsule-club.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
+
+<span class="tok-tag">&lt;capsule-toggle</span> <span class="tok-attr">id</span>=<span class="tok-str">"myToggle"</span> <span class="tok-attr">height</span>=<span class="tok-str">"420"</span><span class="tok-tag">&gt;&lt;/capsule-toggle&gt;</span>
+<span class="tok-tag">&lt;script&gt;</span>
+  myToggle.addEventListener(<span class="tok-str">'change'</span>, e =&gt; console.log(e.detail));
+<span class="tok-tag">&lt;/script&gt;</span></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Live Native DOM Event Log <span class="pill butter" id="evCount">0 events</span></span>
+        <button class="btn" id="clearLog" type="button">Clear</button>
+      </div>
+      <div class="event-log" id="eventLog" role="log" aria-live="polite">
+        <div class="ev-empty" id="evEmpty">Interact with any &lt;capsule-*&gt; widget below (or click an API button) to watch native DOM CustomEvents stream here!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="All 6 Capsule Club Web Components">
+    <article class="demo-card">
+      <div class="demo-head">
+        <span class="demo-tag">&lt;capsule-star-pull&gt;</span>
+        <div class="demo-tools">
+          <span class="pill">event: pull</span>
+          <button class="btn accent" type="button" onclick="document.getElementById('elStar').pull(5)">.pull(5)</button>
+        </div>
+      </div>
+      <capsule-star-pull id="elStar" grid height="440"></capsule-star-pull>
+      <div class="snippet">&lt;capsule-star-pull grid height="440"&gt;&lt;/capsule-star-pull&gt;</div>
+    </article>
+
+    <article class="demo-card">
+      <div class="demo-head">
+        <span class="demo-tag">&lt;capsule-toggle&gt;</span>
+        <div class="demo-tools">
+          <span class="pill mint">event: change</span>
+          <button class="btn accent" type="button" onclick="document.getElementById('elToggle').toggle()">.toggle()</button>
+        </div>
+      </div>
+      <capsule-toggle id="elToggle" grid height="440"></capsule-toggle>
+      <div class="snippet">&lt;capsule-toggle grid height="440"&gt;&lt;/capsule-toggle&gt;</div>
+    </article>
+
+    <article class="demo-card">
+      <div class="demo-head">
+        <span class="demo-tag">&lt;capsule-dropzone&gt;</span>
+        <div class="demo-tools">
+          <span class="pill pink">event: drop</span>
+          <button class="btn accent" type="button" onclick="document.getElementById('elDrop').reset()">.reset()</button>
+        </div>
+      </div>
+      <capsule-dropzone id="elDrop" grid height="450"></capsule-dropzone>
+      <div class="snippet">&lt;capsule-dropzone grid height="450"&gt;&lt;/capsule-dropzone&gt;</div>
+    </article>
+
+    <article class="demo-card">
+      <div class="demo-head">
+        <span class="demo-tag">&lt;capsule-claw&gt;</span>
+        <div class="demo-tools">
+          <span class="pill lilac">event: select</span>
+          <button class="btn accent" type="button" onclick="document.getElementById('elClaw').shuffle()">.shuffle()</button>
+        </div>
+      </div>
+      <capsule-claw id="elClaw" grid height="450"></capsule-claw>
+      <div class="snippet">&lt;capsule-claw grid height="450"&gt;&lt;/capsule-claw&gt;</div>
+    </article>
+
+    <article class="demo-card">
+      <div class="demo-head">
+        <span class="demo-tag">&lt;capsule-loader&gt;</span>
+        <div class="demo-tools">
+          <span class="pill butter">event: complete</span>
+          <button class="btn accent" type="button" onclick="document.getElementById('elLoader').reload()">.reload()</button>
+        </div>
+      </div>
+      <capsule-loader id="elLoader" grid height="450"></capsule-loader>
+      <div class="snippet">&lt;capsule-loader grid height="450"&gt;&lt;/capsule-loader&gt;</div>
+    </article>
+
+    <article class="demo-card">
+      <div class="demo-head">
+        <span class="demo-tag">&lt;capsule-plunger&gt;</span>
+        <div class="demo-tools">
+          <span class="pill pink">event: launch</span>
+          <button class="btn accent" type="button" onclick="document.getElementById('elPlunger').launch(0.95)">.launch(0.95)</button>
+        </div>
+      </div>
+      <capsule-plunger id="elPlunger" grid height="450"></capsule-plunger>
+      <div class="snippet">&lt;capsule-plunger grid height="450"&gt;&lt;/capsule-plunger&gt;</div>
+    </article>
+  </section>
+</main>
+
+<script>
+  const logEl = document.getElementById('eventLog');
+  const emptyEl = document.getElementById('evEmpty');
+  const countEl = document.getElementById('evCount');
+  let evCount = 0;
+
+  function appendEvent(tagName, eventName, detail){
+    if (emptyEl && emptyEl.parentNode) emptyEl.remove();
+    evCount++;
+    countEl.textContent = `${evCount} event${evCount === 1 ? '' : 's'}`;
+    const row = document.createElement('div');
+    row.className = 'ev-row';
+    const ts = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    row.innerHTML = `<span class="ev-time">${ts}</span><span class="ev-tag">&lt;${tagName}&gt;</span><span class="ev-name">${eventName}</span><span class="ev-json"></span>`;
+    row.querySelector('.ev-json').textContent = JSON.stringify(detail);
+    logEl.prepend(row);
+    while (logEl.children.length > 30) logEl.lastElementChild.remove();
+  }
+
+  // Listen to each component's native semantic DOM event!
+  document.getElementById('elStar').addEventListener('pull', e => appendEvent('capsule-star-pull', 'pull', e.detail));
+  document.getElementById('elToggle').addEventListener('change', e => appendEvent('capsule-toggle', 'change', e.detail));
+  document.getElementById('elDrop').addEventListener('drop', e => appendEvent('capsule-dropzone', 'drop', e.detail));
+  document.getElementById('elClaw').addEventListener('select', e => appendEvent('capsule-claw', 'select', e.detail));
+  document.getElementById('elLoader').addEventListener('complete', e => appendEvent('capsule-loader', 'complete', e.detail));
+  document.getElementById('elPlunger').addEventListener('launch', e => appendEvent('capsule-plunger', 'launch', e.detail));
+
+  document.getElementById('clearLog').addEventListener('click', () => {
+    logEl.innerHTML = '';
+    logEl.appendChild(emptyEl);
+    evCount = 0;
+    countEl.textContent = '0 events';
+  });
+
+  document.getElementById('copyQuickstart').addEventListener('click', async e => {
+    const raw = `<script type="module" src="https://finktheartist.github.io/capsule-club-ui/capsule-club.js"><\/script>\n\n<capsule-toggle id="myToggle" height="420"></capsule-toggle>\n<script>\n  myToggle.addEventListener('change', e => console.log(e.detail));\n<\/script>`;
+    try {
+      await navigator.clipboard.writeText(raw);
+      e.target.textContent = '✓ Copied!';
+      setTimeout(() => { e.target.textContent = 'Copy Snippet'; }, 1600);
+    } catch {}
+  });
+</script>
+</body>
+</html>

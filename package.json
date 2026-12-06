@@ -1,0 +1,49 @@
+{
+  "name": "capsule-club-ui",
+  "version": "1.0.0",
+  "description": "Playful 3D cel-shaded gacha UI components with 50 holographic die-cut vinyl stickers, WebGL2 MRT ink outlines, studio foley audio, and zero-build Web Components.",
+  "type": "module",
+  "main": "./capsule-club.js",
+  "module": "./capsule-club.js",
+  "exports": {
+    ".": "./capsule-club.js",
+    "./engine": "./engine/cc-engine.js",
+    "./stickers/catalog.json": "./stickers/catalog.json"
+  },
+  "files": [
+    "capsule-club.js",
+    "engine/",
+    "components/",
+    "stickers/",
+    "tools/",
+    "index.html",
+    "stage.html",
+    "demo-elements.html",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "3d-ui",
+    "gacha",
+    "web-components",
+    "custom-elements",
+    "threejs",
+    "webgl2",
+    "cel-shading",
+    "holographic-stickers",
+    "toon-shader",
+    "micro-interactions",
+    "foley",
+    "zero-build"
+  ],
+  "homepage": "https://finktheartist.github.io/capsule-club-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/finktheartist/capsule-club-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/finktheartist/capsule-club-ui/issues"
+  },
+  "author": "Justin Fink (finktheartist)",
+  "license": "MIT"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capsule Club UI · Single Stage</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23ffe27a' stroke='%233d2470' stroke-width='3'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%233d2470'>★</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#3d2470; --cream:#fff8ee; --butter:#ffe27a; --pink:#ff9bc8; --mint:#a8f0cf; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#ffffff;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#ffffff}
+  .nav{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;
+       display:inline-flex;align-items:center;gap:6px;padding:5px;background:var(--cream);
+       border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);max-width:calc(100vw - 24px);overflow-x:auto}
+  .tab{appearance:none;font:inherit;font-weight:700;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;
+       color:var(--ink);background:transparent;border:2px solid transparent;border-radius:999px;padding:6px 13px;cursor:pointer;
+       transition:background .15s,border-color .15s,transform .1s}
+  .tab:hover{background:#ffffff}
+  .tab.on{background:var(--butter);border-color:var(--ink)}
+  .tab.grid-link{text-decoration:none;background:var(--mint);border-color:var(--ink);margin-right:2px}
+  .tab.grid-link:hover{background:#82f2b8}
+  @media (max-width:580px){
+    .nav{gap:3px;padding:4px}
+    .tab{font-size:11.5px;padding:5px 9px}
+  }
+</style>
+</head>
+<body>
+<nav class="nav" role="tablist" aria-label="Capsule Club UI Components">
+  <a class="tab grid-link" href="./index.html" style="display:inline-flex;align-items:center;gap:5px">
+    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="1.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="1.2" width="4.6" height="4.6" rx="1.2"/><rect x="1.2" y="8.2" width="4.6" height="4.6" rx="1.2"/><rect x="8.2" y="8.2" width="4.6" height="4.6" rx="1.2"/></svg>
+    All 6 Grid
+  </a>
+  <button class="tab on" data-slug="star-pull" data-src="./components/star-pull/index.html" role="tab" aria-selected="true">1 · Star Pull</button>
+  <button class="tab" data-slug="toggle" data-src="./components/toggle/index.html" role="tab" aria-selected="false">2 · Capsule Toggle</button>
+  <button class="tab" data-slug="dropzone" data-src="./components/dropzone/index.html" role="tab" aria-selected="false">3 · Capsule Dropzone</button>
+  <button class="tab" data-slug="claw" data-src="./components/claw/index.html" role="tab" aria-selected="false">4 · Claw Select</button>
+  <button class="tab" data-slug="loader" data-src="./components/loader/index.html" role="tab" aria-selected="false">5 · Rail Loader</button>
+  <button class="tab" data-slug="plunger" data-src="./components/plunger/index.html" role="tab" aria-selected="false">6 · Spring Plunger</button>
+  <a class="tab" href="./demo-elements.html" style="text-decoration:none">&lt;/&gt; Elements</a>
+</nav>
+<iframe id="stage" src="./components/star-pull/index.html" title="Capsule Club UI Component" allow="autoplay"></iframe>
+<script>
+  const tabs = [...document.querySelectorAll('button.tab')];
+  const stage = document.getElementById('stage');
+  const qs = new URLSearchParams(location.search);
+  const rawC = qs.get('c') || '1';
+  const slugIdx = tabs.findIndex(b => b.dataset.slug === rawC);
+  const initIdx = slugIdx >= 0 ? slugIdx : Math.max(0, Math.min(tabs.length - 1, Number(rawC) - 1));
+  function select(i){
+    tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', String(k === i)); });
+    stage.src = tabs[i].dataset.src;
+  }
+  tabs.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  if (initIdx > 0) select(initIdx);
+</script>
+</body>
+</html>
