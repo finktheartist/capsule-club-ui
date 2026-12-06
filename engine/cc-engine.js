@@ -418,14 +418,14 @@ if (isGridMode && typeof document !== 'undefined'){
     html.grid-mode .controls{ gap:4px !important; }
     html.grid-mode body.in-frame .trigger-wrap:not(.closed), html.grid-mode .trigger-wrap:not(.closed){ top:10px !important; }
     html.grid-mode .trigger-btn{ font-size:13.5px !important; padding:6px 12px !important; border-width:2.4px !important; box-shadow:0 3.5px 0 var(--ink), inset 0 -3px 0 #ede2d0 !important; gap:7px !important; }
-    html.grid-mode .demo-shelf{ left:10px !important; gap:7px !important; }
+    html.grid-mode .demo-shelf{ left:10px !important; top:43% !important; transform:translateY(-50%) !important; flex-direction:column !important; gap:7px !important; }
     html.grid-mode .shelf-label{ font-size:9px !important; padding:2px 7px !important; }
-    html.grid-mode .file-slot{ width:80px !important; height:88px !important; }
-    html.grid-mode .drag-file{ width:78px !important; height:86px !important; padding:5px 4px 4px !important; border-radius:14px !important; }
-    html.grid-mode .df-icon{ width:42px !important; height:42px !important; }
-    html.grid-mode .df-icon img{ width:36px !important; height:36px !important; }
+    html.grid-mode .file-slot{ width:78px !important; height:86px !important; }
+    html.grid-mode .drag-file{ width:76px !important; height:84px !important; padding:5px 4px 4px !important; border-radius:14px !important; }
+    html.grid-mode .df-icon{ width:40px !important; height:40px !important; }
+    html.grid-mode .df-icon img{ width:34px !important; height:34px !important; }
     html.grid-mode .df-name{ font-size:9px !important; }
-    @media (max-width:680px){ html.grid-mode .demo-shelf{ top:10px !important; left:50% !important; } }
+    @media (max-width:440px){ html.grid-mode .demo-shelf{ left:8px !important; } html.grid-mode .shelf-label{ display:none !important; } }
   `;
   document.head.appendChild(st);
 }
