@@ -426,15 +426,25 @@ if (isGridMode && typeof document !== 'undefined'){
     html.grid-mode .df-icon{ width:46px !important; height:46px !important; }
     html.grid-mode .df-icon img{ width:40px !important; height:40px !important; }
     html.grid-mode .df-name{ font-size:9.5px !important; max-width:86px !important; }
-    @media (max-width:460px){
-      html.grid-mode .demo-shelf{ left:8px !important; gap:7px !important; }
+    @media (max-width:560px){
+      html.grid-mode .dock, html.grid-mode .hud{ bottom:12px !important; gap:6px !important; }
+      html.grid-mode .pill{ font-size:11.5px !important; padding:5px 12px !important; }
+      html.grid-mode .chip, html.grid-mode .btn{ font-size:11px !important; padding:4.5px 9.5px !important; gap:4px !important; }
+      html.grid-mode .controls{ gap:5px !important; padding:0 10px !important; }
+      html.grid-mode .demo-shelf{ left:10px !important; gap:7px !important; }
+      html.grid-mode .file-slot{ width:82px !important; height:88px !important; }
+      html.grid-mode .drag-file{ width:80px !important; height:86px !important; }
+      html.grid-mode .df-icon{ width:40px !important; height:40px !important; }
+      html.grid-mode .df-icon img{ width:34px !important; height:34px !important; }
+      html.grid-mode .df-name{ font-size:8.5px !important; max-width:74px !important; }
+    }
+    @media (max-width:440px){
+      html.grid-mode .demo-shelf{ left:8px !important; }
       html.grid-mode .shelf-label{ display:none !important; }
       html.grid-mode .file-slot{ width:72px !important; height:80px !important; }
       html.grid-mode .drag-file{ width:70px !important; height:78px !important; }
       html.grid-mode .df-icon{ width:36px !important; height:36px !important; }
       html.grid-mode .df-icon img{ width:30px !important; height:30px !important; }
-      html.grid-mode .pill{ font-size:12px !important; padding:6px 13px !important; }
-      html.grid-mode .chip, html.grid-mode .btn{ font-size:11.5px !important; padding:5px 11px !important; }
     }
   `;
   document.head.appendChild(st);
